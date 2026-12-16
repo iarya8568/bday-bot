@@ -3,20 +3,33 @@ $(window).on('load', function () {
     $('.container').fadeIn('fast');
 });
 $(document).ready(function () {
-    var vw;
-    $(window).resize(function () {
-        vw = $(window).width() / 2;
-        $('#b1,#b2,#b3,#b4,#b5,#b6,#b7,#b8,#b9').stop();
-        $('#b11').animate({ top: 240, left: vw - 350 }, 500);
-        $('#b22').animate({ top: 240, left: vw - 250 }, 500);
-        $('#b33').animate({ top: 240, left: vw - 150 }, 500);
-        $('#b44').animate({ top: 240, left: vw - 50 }, 500);
-        $('#b55').animate({ top: 240, left: vw + 50 }, 500);
-        $('#b66').animate({ top: 240, left: vw + 150 }, 500);
-        $('#b77').animate({ top: 240, left: vw + 250 }, 500);
-        $('#b88').animate({ top: 240, left: vw + 350 }, 500);
-        $('#b99').animate({ top: 240, left: vw + 450 }, 500);
-    });
+    var birthdayBalloonIds = '#b11,#b22,#b33,#b44,#b55,#b66,#b77,#b88,#b99';
+
+    function arrangeBirthdayBalloons() {
+        var $balloons = $(birthdayBalloonIds);
+        if (!$balloons.length) {
+            return;
+        }
+
+        var balloonWidth = Math.min(100, $(window).width() / $balloons.length);
+        var balloonHeight = balloonWidth * 1.83;
+        var startLeft = ($(window).width() - balloonWidth * $balloons.length) / 2;
+
+        $balloons.each(function (index) {
+            $(this).css({
+                width: balloonWidth,
+                height: balloonHeight,
+                backgroundSize: '100% 100%'
+            }).stop(true).animate({
+                top: 240,
+                left: startLeft + index * balloonWidth
+            }, 500);
+        });
+
+        $('.balloons h2').css('font-size', Math.max(16, balloonWidth * 0.5) + 'px');
+    }
+
+    $(window).resize(arrangeBirthdayBalloons);
 
     $('#turn_on').click(function () {
         $('#bulb_yellow').addClass('bulb-glow-yellow');
@@ -160,8 +173,6 @@ $(document).ready(function () {
 
 
     $('#wish_message').click(function () {
-        vw = $(window).width() / 2;
-
         $('#b1,#b2,#b3,#b4,#b5,#b6,#b7,#b8,#b9').stop();
         $('#b1').attr('id', 'b11');
         $('#b2').attr('id', 'b22')
@@ -172,15 +183,7 @@ $(document).ready(function () {
         $('#b7').attr('id', 'b77')
         $('#b8').attr('id', 'b88')
         $('#b9').attr('id', 'b99')
-        $('#b11').animate({ top: 240, left: vw - 350 }, 500);
-        $('#b22').animate({ top: 240, left: vw - 250 }, 500);
-        $('#b33').animate({ top: 240, left: vw - 150 }, 500);
-        $('#b44').animate({ top: 240, left: vw - 50 }, 500);
-        $('#b55').animate({ top: 240, left: vw + 50 }, 500);
-        $('#b66').animate({ top: 240, left: vw + 150 }, 500);
-        $('#b77').animate({ top: 240, left: vw + 250 }, 500);
-        $('#b88').animate({ top: 240, left: vw + 350 }, 500);
-        $('#b99').animate({ top: 240, left: vw + 450 }, 500);
+        arrangeBirthdayBalloons();
         $('.balloons').css('opacity', '0.9');
         $('.balloons h2').fadeIn(3000);
         $(this).fadeOut('slow').delay(3000).promise().done(function () {
